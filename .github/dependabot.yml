@@ -21,6 +21,28 @@ updates:
     groups:
       npm-minor-patch:
         patterns: ["*"]
+        exclude-patterns:
+          - "vite"
+          - "vite-plugin-singlefile"
+          - "@vitejs/*"
+          - "esbuild"
+          - "react"
+          - "react-dom"
+          - "@dnd-kit/*"
+          - "@fontsource/*"
+          - "lucide-react"
+        update-types: ["minor", "patch"]
+      npm-bundled:
+        patterns:
+          - "vite"
+          - "vite-plugin-singlefile"
+          - "@vitejs/*"
+          - "esbuild"
+          - "react"
+          - "react-dom"
+          - "@dnd-kit/*"
+          - "@fontsource/*"
+          - "lucide-react"
         update-types: ["minor", "patch"]
 
   - package-ecosystem: "github-actions"
