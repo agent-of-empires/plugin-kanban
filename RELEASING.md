@@ -44,10 +44,12 @@ git push
 
 The push re-runs Checks; merge once Checks is green and another maintainer has
 approved. Once you push, Dependabot no longer rebases the PR on its own. If the
-branch falls behind `main`, comment ` recreate` to restart from the
+branch falls behind `main`, comment `@dependabot recreate` to restart from the
 current base, then repeat the rebuild; if `dist/` conflicts, rebuild on the
-updated branch instead of resolving the bundle by hand. This step stays manual: an automatic rebuild would need a write token
-and would run code from the updated dependencies with that token.
+updated branch instead of resolving the bundle by hand.
+
+This step stays manual: an automatic rebuild would need a write token and
+would run code from the updated dependencies with that token.
 
 ## Cutting a release
 
