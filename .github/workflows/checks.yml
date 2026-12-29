@@ -4,8 +4,10 @@ on:
   push:
     branches: [main]
   pull_request:
-  # release.yml reruns these on the tagged commit before publishing.
   workflow_call:
+    inputs:
+      ref:
+        type: string
 
 permissions:
   contents: read
@@ -17,6 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
       # tomllib is stdlib only on Python 3.11+; pin an interpreter that has it
       # rather than relying on the runner's default system Python.
@@ -42,6 +45,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
