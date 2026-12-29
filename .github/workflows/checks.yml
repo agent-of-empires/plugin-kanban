@@ -15,12 +15,12 @@ jobs:
     name: Validate manifest
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       # tomllib is stdlib only on Python 3.11+; pin an interpreter that has it
       # rather than relying on the runner's default system Python.
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Parse aoe-plugin.toml
@@ -40,10 +40,10 @@ jobs:
     name: Lint, type-check, build, test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
