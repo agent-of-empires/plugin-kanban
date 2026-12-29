@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
       # tomllib is stdlib only on Python 3.11+; pin an interpreter that has it
       # rather than relying on the runner's default system Python.
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Parse aoe-plugin.toml
