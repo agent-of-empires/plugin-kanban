@@ -44,6 +44,10 @@ updates:
           - "@fontsource/*"
           - "lucide-react"
         update-types: ["minor", "patch"]
+    ignore:
+      # The ESLint parser requires classic TypeScript below 6.1.
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
