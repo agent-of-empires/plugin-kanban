@@ -4,6 +4,18 @@ All notable changes to the Board plugin will be documented in this file.
 
 The format follows [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [1.1.0](https://github.com/agent-of-empires/plugin-kanban/releases/tag/v1.1.0) - 2026-12-18
+
+
+
+### Features
+
+- Open sessions in split view on the board (api_version 43) in [#39](https://github.com/agent-of-empires/plugin-kanban/pull/39) by [@njbrake](https://github.com/njbrake) ([`659dd20`](https://github.com/agent-of-empires/plugin-kanban/commit/659dd20b21f6f80aea0a9939044286fa2b30ef56))
+
+
+
+**Full Changelog**: https://github.com/agent-of-empires/plugin-kanban/compare/v1.0.0...v1.1.0
+
 ## [1.0.0](https://github.com/agent-of-empires/plugin-kanban/releases/tag/v1.0.0) - 2026-10-19
 
 

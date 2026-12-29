@@ -290,7 +290,9 @@ var handlers = /* @__PURE__ */ new Map([
   ["stage.set", setStage],
   ["config.set", setConfig],
   ["message.send", sendMessage],
-  ["session.status.changed", resync]
+  ["session.status.changed", resync],
+  // Created, deleted, archived, and the other lifecycle kinds (api >= 19).
+  ["session.lifecycle.changed", resync]
 ]);
 var queue = Promise.resolve();
 function enqueue(name, task) {

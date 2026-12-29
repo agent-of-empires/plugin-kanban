@@ -180,6 +180,8 @@ const handlers = new Map<string, (params: unknown) => Promise<void>>([
   ["config.set", setConfig],
   ["message.send", sendMessage],
   ["session.status.changed", resync],
+  // Created, deleted, archived, and the other lifecycle kinds (api >= 19).
+  ["session.lifecycle.changed", resync],
 ]);
 
 // One task at a time, so a write never interleaves with the start scan or a

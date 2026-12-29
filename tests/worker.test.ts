@@ -221,6 +221,17 @@ test("a write that times out but lands on the host is reloaded on the next statu
   await vi.waitFor(() => expect(lastSnapshot(w)).toEqual({ stages: { a1: "in-progress" }, config }));
 });
 
+test("session.lifecycle.changed resyncs and drops purged Sessions", async () => {
+  const host: HostState = { sessions: ["a1", "b2"], meta: { a1: "done", b2: "in-progress" } };
+  const w = startWorker(host);
+  await vi.waitFor(() => expect(w.snapshots()).toHaveLength(1));
+
+  host.sessions = ["a1"];
+  w.notify("session.lifecycle.changed", { session_id: "b2", kind: "deleted" });
+  await vi.waitFor(() => expect(lastSnapshot(w)?.stages).toEqual({ a1: "done" }));
+  expect(w.stderr()).not.toContain("ignored unknown method");
+});
+
 test("session.status.changed drops purged Sessions and skips unchanged snapshots", async () => {
   const host: HostState = { sessions: ["a1", "b2"], meta: { a1: "done", b2: "in-progress" } };
   const w = startWorker(host);

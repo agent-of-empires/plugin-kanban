@@ -10,13 +10,16 @@ name: Tag Release PR
 # `vX.Y.Z` tag at github.event.pull_request.merge_commit_sha. The tag push
 # triggers release.yml.
 #
-# Why pull_request_target is OK here: the workflow does not execute PR code.
-# It checks out the already-merged commit on main and only parses JSON/TOML
+# `pull_request`, not `pull_request_target`: GitHub blocks the latter by default
+# in public repos since 2026-12-02. Release PRs come from a branch in this repo,
+# so RELEASE_TOKEN is still available; fork PRs never get it.
+#
+# The job checks out the already-merged commit on main and only parses JSON/TOML
 # files and the PR body. Keep it that way: no npm, no repo scripts, nothing
 # from the checkout runs with RELEASE_TOKEN in reach.
 
 on:
-  pull_request_target:
+  pull_request:
     types: [closed]
 
 permissions:
