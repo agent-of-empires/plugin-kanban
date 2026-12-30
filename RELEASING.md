@@ -23,6 +23,34 @@ Configure these in the repository settings before the first release:
 once AoE's `plugins/featured.toml` pins the release. The featured PR adds that
 pin, creating the plugin's entry on the first release.
 
+## Dependabot pull requests
+
+Dependabot updates `package.json` and `package-lock.json` but does not rebuild
+the committed `dist/`. A bump that changes the bundle, such as the minor and
+patch updates in the `npm-bundled` group (Vite, esbuild, React, and the UI
+packages) or a separate major bump of one of those packages, fails the Checks
+job at `Check committed dist/ matches the build`.
+
+Before merging such a PR, rebuild and commit `dist/` on its branch:
+
+```bash
+gh pr checkout <number>
+npm ci
+npm run build
+git add dist
+git commit -m "chore(deps): rebuild dist"
+git push
+```
+
+The push re-runs Checks; merge once Checks is green and another maintainer has
+approved. Once you push, Dependabot no longer rebases the PR on its own. If the
+branch falls behind `main`, comment `@dependabot recreate` to restart from the
+current base, then repeat the rebuild; if `dist/` conflicts, rebuild on the
+updated branch instead of resolving the bundle by hand.
+
+This step stays manual: an automatic rebuild would need a write token and
+would run code from the updated dependencies with that token.
+
 ## Cutting a release
 
 1. **Actions → Prepare Release → Run workflow** with the version without the
