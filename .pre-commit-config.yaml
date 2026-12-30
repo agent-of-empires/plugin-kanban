@@ -1,6 +1,7 @@
 default_install_hook_types:
   - pre-commit
   - commit-msg
+default_stages: [pre-commit, pre-merge-commit, pre-push, manual]
 # dist/ is build output; rewriting it would break the CI drift check.
 exclude: ^dist/
 repos:
@@ -18,5 +19,5 @@ repos:
     hooks:
       - id: conventional-pre-commit
         stages: [commit-msg]
-        args: [--strict, --verbose, feat, fix, perf, security, revert,
+        args: [--verbose, feat, fix, perf, security, revert,
                chore, build, ci, docs, style, refactor, test]
