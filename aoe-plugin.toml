@@ -1,6 +1,6 @@
 id = "agent-of-empires.kanban"
 name = "Board"
-version = "1.1.0"
+version = "1.1.1"
 # Split view on a page is opt-in at api_version 43 (agent-of-empires/agent-of-empires#6983).
 api_version = 43
 # Host range tested; 1.29.0 is the first core release with api_version 43.
