@@ -4,6 +4,13 @@ All notable changes to the Board plugin will be documented in this file.
 
 The format follows [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [1.1.1](https://github.com/agent-of-empires/plugin-kanban/compare/v1.1.0...v1.1.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **hooks:** allow Git merge and autosquash messages ([#60](https://github.com/agent-of-empires/plugin-kanban/issues/60)) ([506c2a7](https://github.com/agent-of-empires/plugin-kanban/commit/506c2a79407e5ce8df51784d1fe72ee72e2168a3))
+
 ## [1.1.0](https://github.com/agent-of-empires/plugin-kanban/releases/tag/v1.1.0) - 2026-12-18
 
 
@@ -47,6 +54,3 @@ The format follows [Conventional Commits](https://www.conventionalcommits.org/).
 ### Other
 
 - Initial commit by [@Seluj78](https://github.com/Seluj78) ([`fc56b13`](https://github.com/agent-of-empires/plugin-kanban/commit/fc56b136e9a3985c120f0f14535dce092e1e7190))
-
-
-
